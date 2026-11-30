@@ -1,1 +1,720 @@
-﻿[{"id":"57fc84e9a5196693","type":"tab","label":"Flow 1","disabled":false,"info":"","env":[]},{"id":"6f340b804fa6b77d","type":"ui_tab","name":"Live Data","icon":"dashboard","disabled":false,"hidden":true},{"id":"16b2054ff6630ad3","type":"ui_base","theme":{"name":"theme-light","lightTheme":{"default":"#0094CE","baseColor":"#0094CE","baseFont":"-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif","edited":true,"reset":false},"darkTheme":{"default":"#097479","baseColor":"#097479","baseFont":"-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif","edited":false},"customTheme":{"name":"Untitled Theme 1","default":"#4B7930","baseColor":"#4B7930","baseFont":"-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"},"themeState":{"base-color":{"default":"#0094CE","value":"#0094CE","edited":false},"page-titlebar-backgroundColor":{"value":"#0094CE","edited":false},"page-backgroundColor":{"value":"#fafafa","edited":false},"page-sidebar-backgroundColor":{"value":"#ffffff","edited":false},"group-textColor":{"value":"#1bbfff","edited":false},"group-borderColor":{"value":"#ffffff","edited":false},"group-backgroundColor":{"value":"#ffffff","edited":false},"widget-textColor":{"value":"#111111","edited":false},"widget-backgroundColor":{"value":"#0094ce","edited":false},"widget-borderColor":{"value":"#ffffff","edited":false},"base-font":{"value":"-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"}},"angularTheme":{"primary":"indigo","accents":"blue","warn":"red","background":"grey","palette":"light"}},"site":{"name":"Node-RED Dashboard","hideToolbar":"false","allowSwipe":"false","lockMenu":"false","allowTempTheme":"true","dateFormat":"DD/MM/YYYY","sizes":{"sx":48,"sy":48,"gx":6,"gy":6,"cx":6,"cy":6,"px":0,"py":0}}},{"id":"87f3f24c10d7aa98","type":"ui_tab","name":"Home","icon":"dashboard","disabled":false,"hidden":false},{"id":"54b57b6ea35accdb","type":"ui_tab","name":"ULA Clock R","icon":"dashboard","disabled":false,"hidden":false},{"id":"89d1f4858be9587e","type":"ui_group","name":"ULA Clock L","tab":"6f340b804fa6b77d","order":1,"disp":false,"width":6,"collapse":false,"className":""},{"id":"58a3e2053b3a686b","type":"ui_group","name":"ULA CLOCK MID","tab":"6f340b804fa6b77d","order":2,"disp":false,"width":"10","collapse":false,"className":""},{"id":"125cbadee5a2d9cf","type":"ui_group","name":"ULA CLOCK RIGHT","tab":"6f340b804fa6b77d","order":3,"disp":false,"width":"10","collapse":false,"className":""},{"id":"2c865e087ae1a06d","type":"ui_group","name":"test","tab":"87f3f24c10d7aa98","order":1,"disp":true,"width":"12","collapse":false,"className":""},{"id":"4178eb4398b222b9","type":"serial-port","name":"","serialport":"COM2","serialbaud":"9600","databits":"8","parity":"none","stopbits":1,"waitfor":"","dtr":"none","rts":"none","cts":"none","dsr":"none","newline":"200","bin":"bin","out":"time","addchar":"","responsetimeout":10000},{"id":"57438e129699d79d","type":"serial-port","name":"","serialport":"COM2","serialbaud":"19200","databits":8,"parity":"none","stopbits":1,"waitfor":"","dtr":"none","rts":"none","cts":"none","dsr":"none","newline":"1000","bin":"false","out":"time","addchar":"","responsetimeout":10000},{"id":"e44b659e9af4553b","type":"serial-port","name":"","serialport":"COM2","serialbaud":"19200","databits":8,"parity":"none","stopbits":1,"waitfor":"","dtr":"none","rts":"none","cts":"none","dsr":"none","newline":"\\n","bin":"false","out":"char","addchar":"","responsetimeout":10000},{"id":"a30eb7b6aa5b7587","type":"serial-port","name":"Linux com2","serialport":"COM2","serialbaud":"19200","databits":8,"parity":"none","stopbits":1,"waitfor":"","dtr":"none","rts":"none","cts":"none","dsr":"none","newline":"\\n","bin":"false","out":"char","addchar":"","responsetimeout":10000},{"id":"c6ac2b05e85e4c32","type":"ui_template","z":"57fc84e9a5196693","group":"125cbadee5a2d9cf","name":"T-COUNT","order":2,"width":"10","height":"3","format":"<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:700;\n    letter-spacing:4px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    T-Count\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:linear-gradient(180deg,#0b0b0b 0%, #000 55%, #0b0b0b 100%);\n    color:#00FFFF;\n\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:1px solid rgba(255,255,255,0.95);\n    box-shadow:0 0 10px rgba(255,255,255,0.55), inset 0 0 10px rgba(255,255,255,0.10);\n\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":940,"y":440,"wires":[[]]},{"id":"8a791019e558721a","type":"ui_template","z":"57fc84e9a5196693","group":"58a3e2053b3a686b","name":"L-COUNT","order":2,"width":"10","height":"3","format":"<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:700;\n    letter-spacing:4px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    L-Count\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:linear-gradient(180deg,#0b0b0b 0%, #000 55%, #0b0b0b 100%);\n    color:#00FF00;\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:1px solid rgba(255,255,255,0.95);\n    box-shadow:0 0 10px rgba(255,255,255,0.55), inset 0 0 10px rgba(255,255,255,0.10);\n\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":780,"y":480,"wires":[[]]},{"id":"fec53297ae5cb0f9","type":"ui_template","z":"57fc84e9a5196693","group":"58a3e2053b3a686b","name":"Time Until Restart","order":3,"width":"10","height":"3","format":"<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:700;\n    letter-spacing:4px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    Time to Restart\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:linear-gradient(180deg,#0b0b0b 0%, #000 55%, #0b0b0b 100%);\n    color:#FFFFFF;\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:1px solid rgba(255,255,255,0.95);\n    box-shadow:0 0 10px rgba(255,255,255,0.55), inset 0 0 10px rgba(255,255,255,0.10);\n\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":810,"y":400,"wires":[[]]},{"id":"f3b2dc4656b0443e","type":"ui_template","z":"57fc84e9a5196693","group":"125cbadee5a2d9cf","name":"Window Remaining","order":3,"width":"10","height":"3","format":"<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:700;\n    letter-spacing:4px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    Window Remaining\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial,Helvetica, sans-serif;\n    background:linear-gradient(180deg,#0b0b0b 0%, #000 55%, #0b0b0b 100%);\n    color:#FFFFFF;\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:1px solid rgba(255,255,255,0.95);\n    box-shadow:0 0 10px rgba(255,255,255,0.55), inset 0 0 10px rgba(255,255,255,0.10);\n\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":690,"y":660,"wires":[[]]},{"id":"be5cf13441b80efa","type":"ui_template","z":"57fc84e9a5196693","group":"58a3e2053b3a686b","name":"T-0 Motion","order":4,"width":"10","height":"3","format":"<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:700;\n    letter-spacing:4px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family: 'Liberation Sans', Arial, Helvetica, sans-serif !important;\n    text-transform:uppercase;\n  \">\n    T-0 FIRST MOTION\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:linear-gradient(180deg,#0b0b0b 0%, #000 55%, #0b0b0b 100%);\n    color:#FFFFFF;\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:1px solid rgba(255,255,255,0.95);\n    box-shadow:0 0 10px rgba(255,255,255,0.55), inset 0 0 10px rgba(255,255,255,0.10);\n\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":650,"y":740,"wires":[[]]},{"id":"4d799011fa045c1f","type":"ui_template","z":"57fc84e9a5196693","group":"125cbadee5a2d9cf","name":"UTC","order":4,"width":"10","height":"3","format":"<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:700;\n    letter-spacing:4px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    UTC\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:6.8vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:linear-gradient(180deg,#0b0b0b 0%, #000 55%, #0b0b0b 100%);\n    color:#FFFFFF;\n\n    padding:2px 4px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:1px solid rgba(255,255,255,0.95);\n    box-shadow:0 0 10px rgba(255,255,255,0.55), inset 0 0 10px rgba(255,255,255,0.10);\n\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":990,"y":320,"wires":[[]]},{"id":"38f833f2c94c7289","type":"ui_template","z":"57fc84e9a5196693","group":"58a3e2053b3a686b","name":"ula png","order":1,"width":"10","height":"3","format":"<div style=\"text-align:center;\">\n\n  <img src=\"/static/ULA_White_logo.png\" style=\"width:380px; margin-bottom:8px;\">\n\n  <div style=\"\n    font-size:16px;\n    font-weight:bold;\n    letter-spacing:4px;\n    color:#39FF14;\n    margin-top:40px;\n  \">\n  \n\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":700,"y":920,"wires":[[]]},{"id":"9206497af1bd6425","type":"ui_template","z":"57fc84e9a5196693","group":"","name":"","order":0,"width":0,"height":0,"format":"<style>\n    /* Whole page background */\n    html,\n    body {\n        background: #000 !important;\n    }\n\n    /* Dashboard main backgrounds */\n    .nr-dashboard-theme,\n    .nr-dashboard-grid,\n    .md-content {\n        background: #000 !important;\n    }\n\n    /* Group wrapper (this is the outline you saw in DevTools) */\n    ui-card-panel,\n    .nr-dashboard-cardpanel,\n    .nr-dashboard-cardcontainer {\n        background: #000 !important;\n        border: 0 !important;\n        outline: 0 !important;\n        box-shadow: none !important;\n    }\n\n    /* Angular Material cards (widget containers) */\n    md-card,\n    md-card.nr-dashboard-template {\n        background: #000 !important;\n        border: 0 !important;\n        outline: 0 !important;\n        box-shadow: none !important;\n    }\n\n    /* Kill any leftover borders inside the wrappers */\n    .nr-dashboard-cardcontainer * {\n        border-color: transparent !important;\n    }\n\n    /* Optional: spacing control (set to 0 to eliminate “frames”) */\n    .nr-dashboard-cardcontainer {\n        padding: 0 !important;\n    }\n</style>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"global","className":"","x":520,"y":1000,"wires":[[]]},{"id":"cc3d92d6aa13f7d5","type":"ui_template","z":"57fc84e9a5196693","group":"","name":"Amazon","order":2,"width":"10","height":"4","format":"<div style=\"text-align:center;\">\n<div style =\"\ndisplay:flex;\njustify-content:center;\nalign-items:center;\ngap:40px;\nmargin-left:40px;\nmargin-top:20px;\n\n\">\n  <img src=\"/amazon2.webp\" style=\"width:140px;\">\n  <img src=\"/Vulcan.png\" style=\"width:100px;\">\n  <div style=\"\n    font-size:16px;\n    font-weight:bold;\n    letter-spacing:4px;\n    color:#39FF14;\n  \">\n  \n\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":720,"y":980,"wires":[[]]},{"id":"f481b9a77213bb37","type":"ui_template","z":"57fc84e9a5196693","group":"","name":"Vulcan","order":3,"width":"10","height":"3","format":"<div style=\"text-align:center;\">\n\n    <img src=\"/Vulcan.png\" style=\"width:140px; margin-bottom:8px;\">\n\n    <div style=\"\n    font-size:16px;\n    font-weight:bold;\n    letter-spacing:4px;\n    color:#39FF14;\n    margin-bottom:6px;\n  \">\n\n\n    </div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":470,"y":880,"wires":[[]]},{"id":"2c618f2a518e2d99","type":"serial in","z":"57fc84e9a5196693","name":"","serial":"a30eb7b6aa5b7587","x":230,"y":300,"wires":[["acefbd6ccfabfb2b","fa08ece37fbabaef","81522d675e92510c","5c953033b220262a","16fb6bfb6ca533f9","8bc66f82bb63e593","038ed4fbba6c2351","dd87efa8173a4a02","73ce109e8c7d44be","0bd8426930ab9ca1"]]},{"id":"0bd8426930ab9ca1","type":"debug","z":"57fc84e9a5196693","name":"debug 1","active":false,"tosidebar":true,"console":false,"tostatus":false,"complete":"payload","targetType":"msg","statusVal":"","statusType":"auto","x":840,"y":220,"wires":[]},{"id":"8bc66f82bb63e593","type":"function","z":"57fc84e9a5196693","name":"function UTC/GMT","func":"let s = msg.payload;\n\nif (Buffer.isBuffer(s)) s = s.toString(\"ascii\");\nelse s = String(s);\n\n// remove control characters\ns = s.replace(/[^\\x20-\\x7E]/g, \" \").replace(/\\s+/g, \" \").trim();\n\n// match DDD HH:MM:SS where DDD is not 000\nlet re = /\\b([0-9]{3})\\s(\\d{2}:\\d{2}:\\d{2})\\b/g;\n\nlet last = null;\nlet m;\n\nwhile ((m = re.exec(s)) !== null) {\n    if (m[1] !== \"000\") {\n        last = m[1] + \" \" + m[2];\n    }\n}\n\nif (!last) return null;\n\nmsg.payload = last;\nreturn msg;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":670,"y":180,"wires":[[]]},{"id":"acefbd6ccfabfb2b","type":"function","z":"57fc84e9a5196693","name":"Tcount- looking for +000","func":"let match = msg.payload.match(/\\x02(?:\\x02|\\x03).*?(\\d{2}:\\d{2}:\\d{2})/);\n\nif (match) {\nmsg.payload = match[1];\nreturn msg;\n}\n\nreturn null;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":610,"y":440,"wires":[["c6ac2b05e85e4c32"]]},{"id":"fa08ece37fbabaef","type":"function","z":"57fc84e9a5196693","name":"L count function","func":"let s = msg.payload;\n\nif (Buffer.isBuffer(s)) s = s.toString(\"ascii\");\nelse s = String(s);\n\n// Clean control chars and normalize whitespace\ns = s.replace(/[^\\x20-\\x7E]/g, \" \").replace(/\\s+/g, \" \").trim();\n\n// Pattern: +000 HH:MM:SS  + HH:MM:SS  +000 HH:MM:SS  + HH:MM:SS\n// Grab the time from the SECOND \"+ HH:MM:SS\"\nlet re = /\\+000\\s+\\d{2}:\\d{2}:\\d{2}\\s+\\+\\s+\\d{2}:\\d{2}:\\d{2}\\s+\\+000\\s+\\d{2}:\\d{2}:\\d{2}\\s+\\+\\s+(\\d{2}:\\d{2}:\\d{2})/;\n\nlet m = s.match(re);\nif (!m) return null;\n\nmsg.payload = m[1];\nreturn msg;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":600,"y":500,"wires":[[]]},{"id":"81522d675e92510c","type":"function","z":"57fc84e9a5196693","name":"T-o motion with letter array","func":"let s = msg.payload;\n\nif (Buffer.isBuffer(s)) {\n    s = s.toString(\"ascii\");\n}\n\ns = String(s);\n\n// remove control characters\ns = s.replace(/[^\\x20-\\x7E]+/g, \" \");\n\n// capture HH:MM:SS.0 <letter>\nconst m = s.match(/(\\d{2}:\\d{2}:\\d{2}\\.\\d\\s*[A-Z])/);\n\nif (!m) return null;\n\nmsg.payload = m[1];\nreturn msg;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":600,"y":700,"wires":[["be5cf13441b80efa"]]},{"id":"5c953033b220262a","type":"function","z":"57fc84e9a5196693","name":"window remaing GREP search","func":"let s = msg.payload;\n\nif (Buffer.isBuffer(s)) s = s.toString(\"ascii\");\nelse s = String(s);\n\n// remove control characters\ns = s.replace(/[^\\x20-\\x7E]/g, \" \").replace(/\\s+/g, \" \").trim();\n\n// find \"+ time\"\nlet re = /\\+\\s*(?:\\d{3})?\\s*(\\d{2}:\\d{2}:\\d{2})/g;\n\nlet last = null;\nlet m;\n\nwhile ((m = re.exec(s)) !== null) {\n    last = m[1];   // keep the last occurrence\n}\n\nif (!last) return null;\n\nmsg.payload = last;\nreturn msg;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":630,"y":620,"wires":[["f3b2dc4656b0443e"]]},{"id":"16fb6bfb6ca533f9","type":"function","z":"57fc84e9a5196693","name":"TTR end array search  GREP","func":"let match = msg.payload.match(/\\x02\\x09.*?(\\d{2}:\\d{2}:\\d{2})\\x03/);\n\nif (match) {\nmsg.payload = match[1];\nreturn msg;\n}\n\nreturn null;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":680,"y":360,"wires":[["fec53297ae5cb0f9"]]},{"id":"964b0cb3f74d4237","type":"ui_template","z":"57fc84e9a5196693","group":"","name":"","order":0,"width":0,"height":0,"format":"<style>\n\nmd-toolbar {\n    display: none !important;\n}\n\n.nr-dashboard-theme {\n    padding-top:60px !important;\n}\n</style>\n","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"global","className":"","x":840,"y":840,"wires":[[]]},{"id":"038ed4fbba6c2351","type":"function","z":"57fc84e9a5196693","name":"utc test temp","func":"let match = msg.payload.match(/\\x03\\x02\\x01(\\d{3}\\s\\d{2}:\\d{2}:\\d{2})/);\n\nif (match) {\n    msg.payload = match[1];\n    return msg;\n}\n\nreturn null;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":710,"y":140,"wires":[["4d799011fa045c1f"]]},{"id":"dd87efa8173a4a02","type":"function","z":"57fc84e9a5196693","name":"L count temp fix","func":"let match = msg.payload.match(/\\x02\\x04[+-]?\\s*(\\d{3})\\s(\\d{2}):(\\d{2}):(\\d{2})/);\n\nif (!match) return null;\n\nlet days = parseInt(match[1], 10);\nlet hours = parseInt(match[2], 10);\nlet minutes = match[3];\nlet seconds = match[4];\n\n// add days into hours\nlet totalHours = (days * 24) + hours;\n\nmsg.payload =\n    String(totalHours).padStart(2, \"0\") + \":\" +\n    minutes + \":\" +\n    seconds;\n\nreturn msg;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":700,"y":560,"wires":[["8a791019e558721a"]]},{"id":"73ce109e8c7d44be","type":"function","z":"57fc84e9a5196693","name":"UTC quicker","func":"let match = msg.payload.match(/\\x02\\x01(\\d{3}\\s\\d{2}:\\d{2}:\\d{2})\\x03/);\n\nif (match) {\n    msg.payload = match[1];\n    return msg;\n}\n\nreturn null;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":670,"y":300,"wires":[[]]},{"id":"295ef6c63953cf6f","type":"ui_template","z":"57fc84e9a5196693","group":"125cbadee5a2d9cf","name":"","order":1,"width":"10","height":"3","format":"<div style=\"\n  width:100%;\n  text-align:center;\n  font-size:50px;\n  font-weight:800;\n  letter-spacing:5px;\n  color:#FFFFFF;\n  margin-bottom:12px;\n  font-family:Arial, Helvetica, sans-serif;\n  text-transform:uppercase;\n\">\n  COUNTDOWN CLOCK\n</div>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"local","className":"","x":940,"y":600,"wires":[[]]},{"id":"3bd4b20d696d35fe","type":"ui_template","z":"57fc84e9a5196693","group":"","name":"","order":0,"width":0,"height":0,"format":"<style>\n    /* hide browser scrollbars */\n    ::-webkit-scrollbar {\n        display: none;\n    }\n\n    /* hide page scroll only */\n    html,\n    body {\n        overflow: hidden !important;\n    }\n\n    /* prevent dashboard cards from showing scrollbars */\n    md-card,\n    .nr-dashboard-template,\n    .nr-dashboard-cardcontainer {\n        overflow: visible !important;\n    }\n\n    /* only logo widgets should hide overflow */\n    .logo-box {\n        overflow: hidden !important;\n    }\n</style>","storeOutMessages":true,"fwdInMessages":true,"resendOnRefresh":true,"templateScope":"global","className":"","x":320,"y":160,"wires":[[]]}]
+[
+    {
+        "id": "57fc84e9a5196693",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "6f340b804fa6b77d",
+        "type": "ui_tab",
+        "name": "Live Data",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": true
+    },
+    {
+        "id": "16b2054ff6630ad3",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "87f3f24c10d7aa98",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "54b57b6ea35accdb",
+        "type": "ui_tab",
+        "name": "ULA Clock R",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "58a3e2053b3a686b",
+        "type": "ui_group",
+        "name": "ULA CLOCK",
+        "tab": "6f340b804fa6b77d",
+        "order": 1,
+        "disp": false,
+        "width": "20",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2c865e087ae1a06d",
+        "type": "ui_group",
+        "name": "test",
+        "tab": "87f3f24c10d7aa98",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4178eb4398b222b9",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "/dev/ttyUSB0",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "200",
+        "bin": "bin",
+        "out": "time",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "57438e129699d79d",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "/dev/ttyUSB0",
+        "serialbaud": "19200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "1000",
+        "bin": "false",
+        "out": "time",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "e44b659e9af4553b",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "/dev/ttyUSB0",
+        "serialbaud": "19200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "a30eb7b6aa5b7587",
+        "type": "serial-port",
+        "name": "Linux com2",
+        "serialport": "/dev/ttyUSB0",
+        "serialbaud": "19200",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "c6ac2b05e85e4c32",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "58a3e2053b3a686b",
+        "name": "T-COUNT",
+        "order": 4,
+        "width": "10",
+        "height": "3",
+        "format": "<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:400;\n    letter-spacing:3px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    T-Count\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:#000;\n    color:#3EE1DD;\n\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:0;\n    box-shadow:inset 0 0 0 2px #8c8ca8;\n\n    font-weight:700;\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 940,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8a791019e558721a",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "58a3e2053b3a686b",
+        "name": "L-COUNT",
+        "order": 3,
+        "width": "10",
+        "height": "3",
+        "format": "<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:400;\n    letter-spacing:3px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    L-Count\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:#000;\n    color:#36E136;\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:0;\n    box-shadow:inset 0 0 0 2px #8c8ca8;\n\n    font-weight:700;\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 780,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fec53297ae5cb0f9",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "58a3e2053b3a686b",
+        "name": "Time Until Restart",
+        "order": 5,
+        "width": "10",
+        "height": "3",
+        "format": "<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:400;\n    letter-spacing:3px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    Time to Restart\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:#000;\n    color:#FFFFFF;\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:0;\n    box-shadow:inset 0 0 0 2px #8c8ca8;\n\n    font-weight:700;\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 810,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f3b2dc4656b0443e",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "58a3e2053b3a686b",
+        "name": "Window Remaining",
+        "order": 6,
+        "width": "10",
+        "height": "3",
+        "format": "<div style=\"\n  height:100%;\n  width:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:400;\n    letter-spacing:3px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    Window Remaining\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:100%;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial,Helvetica, sans-serif;\n    background:#000;\n    color:#FFFFFF;\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:0;\n    box-shadow:inset 0 0 0 2px #8c8ca8;\n\n    font-weight:700;\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 690,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "be5cf13441b80efa",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "58a3e2053b3a686b",
+        "name": "T-0 Motion",
+        "order": 7,
+        "width": "20",
+        "height": "3",
+        "format": "<div style=\"\n  height:100%;\n  width:60%;\n  margin:0 auto;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:400;\n    letter-spacing:3px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family: 'Liberation Sans', Arial, Helvetica, sans-serif !important;\n    text-transform:uppercase;\n  \">\n    T-0 FIRST MOTION\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:60%;\n    align-self:center;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:7vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:#000;\n    color:#FFFFFF;\n\n    padding:2px 6px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:0;\n    box-shadow:inset 0 0 0 2px #8c8ca8;\n\n    font-weight:700;\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 650,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4d799011fa045c1f",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "58a3e2053b3a686b",
+        "name": "UTC",
+        "order": 8,
+        "width": "20",
+        "height": "3",
+        "format": "<div style=\"\n  height:100%;\n  width:60%;\n  margin:0 auto;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n\">\n\n  <div style=\"\n    text-align:center;\n    font-size:22px;\n    font-weight:400;\n    letter-spacing:3px;\n    color:#FFFFFF;\n    margin:0 0 6px 0;\n    line-height:1;\n    font-family:Arial, Helvetica, sans-serif;\n    text-transform:uppercase;\n  \">\n    UTC\n  </div>\n\n  <div style=\"\n    flex:1;\n    width:60%;\n    align-self:center;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    text-align:center;\n    font-size:6.8vw;\n    font-family:Arial, Helvetica, sans-serif;\n    background:#000;\n    color:#FFFFFF;\n\n    padding:2px 4px;\n    letter-spacing:1px;\n\n    border-radius:12px;\n    border:0;\n    box-shadow:inset 0 0 0 2px #8c8ca8;\n\n    font-weight:700;\n    line-height:1;\n    box-sizing:border-box;\n    overflow:hidden;\n    -webkit-font-smoothing:antialiased;\n    text-shadow:0 1px 0 rgba(0,0,0,0.8);\n    white-space:nowrap;\n  \">\n    {{msg.payload}}\n  </div>\n\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 990,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "38f833f2c94c7289",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "58a3e2053b3a686b",
+        "name": "ula png",
+        "order": 1,
+        "width": "10",
+        "height": "3",
+        "format": "<div style=\"text-align:left;\">\n  <img src=\"/ULA_White_logo.png\" style=\"width:240px;\">\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 700,
+        "y": 920,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9206497af1bd6425",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "",
+        "name": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n    /* Whole page background */\n    html,\n    body {\n        background: #000 !important;\n    }\n\n    /* Dashboard main backgrounds */\n    .nr-dashboard-theme,\n    .nr-dashboard-grid,\n    .md-content {\n        background: #000 !important;\n    }\n\n    /* Group wrapper (this is the outline you saw in DevTools) */\n    ui-card-panel,\n    .nr-dashboard-cardpanel,\n    .nr-dashboard-cardcontainer {\n        background: #000 !important;\n        border: 0 !important;\n        outline: 0 !important;\n        box-shadow: none !important;\n    }\n\n    /* Angular Material cards (widget containers) */\n    md-card,\n    md-card.nr-dashboard-template {\n        background: #000 !important;\n        border: 0 !important;\n        outline: 0 !important;\n        box-shadow: none !important;\n    }\n\n    /* Kill any leftover borders inside the wrappers */\n    .nr-dashboard-cardcontainer * {\n        border-color: transparent !important;\n    }\n\n    /* Optional: spacing control (set to 0 to eliminate \u201cframes\u201d) */\n    .nr-dashboard-cardcontainer {\n        padding: 0 !important;\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "global",
+        "className": "",
+        "x": 520,
+        "y": 1000,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cc3d92d6aa13f7d5",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "",
+        "name": "Amazon",
+        "order": 2,
+        "width": "10",
+        "height": "4",
+        "format": "<div style=\"text-align:center;\">\n<div style =\"\ndisplay:flex;\njustify-content:center;\nalign-items:center;\ngap:40px;\nmargin-left:40px;\nmargin-top:20px;\n\n\">\n  <img src=\"/amazon2.webp\" style=\"width:140px;\">\n  <img src=\"/Vulcan.png\" style=\"width:100px;\">\n  <div style=\"\n    font-size:16px;\n    font-weight:bold;\n    letter-spacing:4px;\n    color:#39FF14;\n  \">\n  \n\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 720,
+        "y": 980,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f481b9a77213bb37",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "",
+        "name": "Vulcan",
+        "order": 3,
+        "width": "10",
+        "height": "3",
+        "format": "<div style=\"text-align:center;\">\n\n    <img src=\"/Vulcan.png\" style=\"width:140px; margin-bottom:8px;\">\n\n    <div style=\"\n    font-size:16px;\n    font-weight:bold;\n    letter-spacing:4px;\n    color:#39FF14;\n    margin-bottom:6px;\n  \">\n\n\n    </div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 470,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2c618f2a518e2d99",
+        "type": "serial in",
+        "z": "57fc84e9a5196693",
+        "name": "",
+        "serial": "a30eb7b6aa5b7587",
+        "x": 230,
+        "y": 300,
+        "wires": [
+            [
+                "acefbd6ccfabfb2b",
+                "fa08ece37fbabaef",
+                "81522d675e92510c",
+                "5c953033b220262a",
+                "16fb6bfb6ca533f9",
+                "8bc66f82bb63e593",
+                "038ed4fbba6c2351",
+                "dd87efa8173a4a02",
+                "73ce109e8c7d44be",
+                "0bd8426930ab9ca1"
+            ]
+        ]
+    },
+    {
+        "id": "0bd8426930ab9ca1",
+        "type": "debug",
+        "z": "57fc84e9a5196693",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "8bc66f82bb63e593",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "function UTC/GMT",
+        "func": "let s = msg.payload;\n\nif (Buffer.isBuffer(s)) s = s.toString(\"ascii\");\nelse s = String(s);\n\n// remove control characters\ns = s.replace(/[^\\x20-\\x7E]/g, \" \").replace(/\\s+/g, \" \").trim();\n\n// match DDD HH:MM:SS where DDD is not 000\nlet re = /\\b([0-9]{3})\\s(\\d{2}:\\d{2}:\\d{2})\\b/g;\n\nlet last = null;\nlet m;\n\nwhile ((m = re.exec(s)) !== null) {\n    if (m[1] !== \"000\") {\n        last = m[1] + \" \" + m[2];\n    }\n}\n\nif (!last) return null;\n\nmsg.payload = last;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "acefbd6ccfabfb2b",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "Tcount- looking for +000",
+        "func": "let match = msg.payload.match(/\\x02(?:\\x02|\\x03).*?(\\d{2}:\\d{2}:\\d{2})/);\n\nif (match) {\nmsg.payload = match[1];\nreturn msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 440,
+        "wires": [
+            [
+                "c6ac2b05e85e4c32"
+            ]
+        ]
+    },
+    {
+        "id": "fa08ece37fbabaef",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "L count function",
+        "func": "let s = msg.payload;\n\nif (Buffer.isBuffer(s)) s = s.toString(\"ascii\");\nelse s = String(s);\n\n// Clean control chars and normalize whitespace\ns = s.replace(/[^\\x20-\\x7E]/g, \" \").replace(/\\s+/g, \" \").trim();\n\n// Pattern: +000 HH:MM:SS  + HH:MM:SS  +000 HH:MM:SS  + HH:MM:SS\n// Grab the time from the SECOND \"+ HH:MM:SS\"\nlet re = /\\+000\\s+\\d{2}:\\d{2}:\\d{2}\\s+\\+\\s+\\d{2}:\\d{2}:\\d{2}\\s+\\+000\\s+\\d{2}:\\d{2}:\\d{2}\\s+\\+\\s+(\\d{2}:\\d{2}:\\d{2})/;\n\nlet m = s.match(re);\nif (!m) return null;\n\nmsg.payload = m[1];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "81522d675e92510c",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "T-o motion with letter array",
+        "func": "let s = msg.payload;\n\nif (Buffer.isBuffer(s)) {\n    s = s.toString(\"ascii\");\n}\n\ns = String(s);\n\n// remove control characters\ns = s.replace(/[^\\x20-\\x7E]+/g, \" \");\n\n// capture HH:MM:SS.0 <letter>\nconst m = s.match(/(\\d{2}:\\d{2}:\\d{2}\\.\\d\\s*[A-Z])/);\n\nif (!m) return null;\n\nmsg.payload = m[1];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 700,
+        "wires": [
+            [
+                "be5cf13441b80efa"
+            ]
+        ]
+    },
+    {
+        "id": "5c953033b220262a",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "window remaing GREP search",
+        "func": "let s = msg.payload;\n\nif (Buffer.isBuffer(s)) s = s.toString(\"ascii\");\nelse s = String(s);\n\n// remove control characters\ns = s.replace(/[^\\x20-\\x7E]/g, \" \").replace(/\\s+/g, \" \").trim();\n\n// find \"+ time\"\nlet re = /\\+\\s*(?:\\d{3})?\\s*(\\d{2}:\\d{2}:\\d{2})/g;\n\nlet last = null;\nlet m;\n\nwhile ((m = re.exec(s)) !== null) {\n    last = m[1];   // keep the last occurrence\n}\n\nif (!last) return null;\n\nmsg.payload = last;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 620,
+        "wires": [
+            [
+                "f3b2dc4656b0443e"
+            ]
+        ]
+    },
+    {
+        "id": "16fb6bfb6ca533f9",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "TTR end array search  GREP",
+        "func": "let match = msg.payload.match(/\\x02\\x09.*?(\\d{2}:\\d{2}:\\d{2})\\x03/);\n\nif (match) {\nmsg.payload = match[1];\nreturn msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 360,
+        "wires": [
+            [
+                "fec53297ae5cb0f9"
+            ]
+        ]
+    },
+    {
+        "id": "964b0cb3f74d4237",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "",
+        "name": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n\nmd-toolbar {\n    display: none !important;\n}\n\n.nr-dashboard-theme {\n    padding-top:60px !important;\n}\n</style>\n",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "global",
+        "className": "",
+        "x": 840,
+        "y": 840,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "038ed4fbba6c2351",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "utc test temp",
+        "func": "let match = msg.payload.match(/\\x03\\x02\\x01(\\d{3}\\s\\d{2}:\\d{2}:\\d{2})/);\n\nif (match) {\n    msg.payload = match[1];\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 140,
+        "wires": [
+            [
+                "4d799011fa045c1f"
+            ]
+        ]
+    },
+    {
+        "id": "dd87efa8173a4a02",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "L count temp fix",
+        "func": "let match = msg.payload.match(/\\x02\\x04[+-]?\\s*(\\d{3})\\s(\\d{2}):(\\d{2}):(\\d{2})/);\n\nif (!match) return null;\n\nlet days = parseInt(match[1], 10);\nlet hours = parseInt(match[2], 10);\nlet minutes = match[3];\nlet seconds = match[4];\n\n// add days into hours\nlet totalHours = (days * 24) + hours;\n\nmsg.payload =\n    String(totalHours).padStart(2, \"0\") + \":\" +\n    minutes + \":\" +\n    seconds;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 560,
+        "wires": [
+            [
+                "8a791019e558721a"
+            ]
+        ]
+    },
+    {
+        "id": "73ce109e8c7d44be",
+        "type": "function",
+        "z": "57fc84e9a5196693",
+        "name": "UTC quicker",
+        "func": "let match = msg.payload.match(/\\x02\\x01(\\d{3}\\s\\d{2}:\\d{2}:\\d{2})\\x03/);\n\nif (match) {\n    msg.payload = match[1];\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "295ef6c63953cf6f",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "58a3e2053b3a686b",
+        "name": "",
+        "order": 2,
+        "width": "10",
+        "height": "3",
+        "format": "<div style=\"width:100%;text-align:right;font-size:3.4vw;font-weight:800;font-style:italic;letter-spacing:5px;line-height:1.1;color:#FFFFFF;font-family:Arial, Helvetica, sans-serif;text-transform:uppercase;\">COUNTDOWN<br>CLOCK</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 940,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3bd4b20d696d35fe",
+        "type": "ui_template",
+        "z": "57fc84e9a5196693",
+        "group": "",
+        "name": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n    /* hide browser scrollbars */\n    ::-webkit-scrollbar {\n        display: none;\n    }\n\n    /* hide page scroll only */\n    html,\n    body {\n        overflow: hidden !important;\n    }\n\n    /* prevent dashboard cards from showing scrollbars */\n    md-card,\n    .nr-dashboard-template,\n    .nr-dashboard-cardcontainer {\n        overflow: visible !important;\n    }\n\n    /* only logo widgets should hide overflow */\n    .logo-box {\n        overflow: hidden !important;\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "global",
+        "className": "",
+        "x": 320,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    }
+]
