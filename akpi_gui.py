@@ -45,6 +45,7 @@ from tkinter import ttk, messagebox, filedialog
 import concurrent.futures
 
 import akpi  # your original script, imported as a library
+import kipro_clipnames
 
 
 # ---------------------------------------------------------------------------
@@ -563,7 +564,7 @@ class ChangeSettingsDialog(tk.Toplevel):
             "Swap Storage Slots", action_swap_storage)).pack(fill="x", padx=12)
 
         ttk.Label(self, text="Clip Names", font=("", 10, "bold")).pack(anchor="w", padx=12, pady=(16, 2))
-        ttk.Button(self, text="Load New Clip Name CSV", command=self._change_clip_names).pack(fill="x", padx=12)
+        ttk.Button(self, text="Apply Clip Names from Table", command=self._change_clip_names).pack(fill="x", padx=12)
 
         ttk.Label(self, text="Take Numbers", font=("", 10, "bold")).pack(anchor="w", padx=12, pady=(16, 2))
         ttk.Button(self, text="Reset Clip Take Numbers", command=lambda: self._run_no_args(
@@ -593,10 +594,21 @@ class ChangeSettingsDialog(tk.Toplevel):
         self._run(label, fn)
 
     def _change_clip_names(self):
+        """Sets each selected DVR's clip name to the one shown in the main table
+        (from the schedule/CSV). DVRs already on that name are left alone."""
         targets = self._targets()
         if not targets:
             return
-        clipConfig = akpi.newConfigCreation(targets)
+        clipConfig = {}
+        for d in targets:
+            n = getattr(d, "csvClipName", None)
+            if n and n != d.clipName:
+                d.clipN = n
+                clipConfig[(d.ip, n)] = n
+        if not clipConfig:
+            messagebox.showinfo("Nothing to change", "Every selected DVR already has the clip name from the table "
+                                "(or the table has no clip name for it). Load Clip Names first if needed.")
+            return
         self._run("Change Clip Names", action_change_clip_names, clipConfig)
 
 
@@ -1184,7 +1196,7 @@ class App(ttk.Frame):
         ttk.Label(sidebar, text="Interface Utility", font=("", 10)).pack(pady=(0, 12))
 
         ttk.Button(sidebar, text="Load DVRs (DVR.txt)", command=self.load_dvrs_from_list).pack(fill="x", pady=3)
-        ttk.Button(sidebar, text="Load Clip Names (CSV)", command=self.load_clip_names_csv).pack(fill="x", pady=3)
+        ttk.Button(sidebar, text="Load Clip Names (Excel/CSV)", command=self.load_clip_names_csv).pack(fill="x", pady=3)
         ttk.Button(sidebar, text="Demo Mode (no hardware)", command=self.load_demo).pack(fill="x", pady=3)
         ttk.Button(sidebar, text="Refresh / Show Status", command=self.refresh_table_job).pack(fill="x", pady=3)
 
@@ -1327,36 +1339,53 @@ class App(ttk.Frame):
                 on_error=lambda ip, err: ask_dvr_load_error(self, ip, err), on_done=self._after_load)
 
     def load_clip_names_csv(self):
-        """The CSV now only supplies clip names (DVR_IP,CLIP_NAME)."""
-        path = filedialog.askopenfilename(initialdir=".", title="Select clip name CSV",
-                                           filetypes=(("CSV Files", "*.csv"),))
+        """Clip names from the recording schedule (.xlsx) or an IP,CLIP_NAME CSV."""
+        path = filedialog.askopenfilename(initialdir=".", title="Select recording schedule (.xlsx) or clip name CSV",
+                                           filetypes=kipro_clipnames.FILE_TYPES)
         if not path:
             return
+        listed_file = find_dvr_list_file()
         try:
-            names = read_clip_name_csv(path)
-        except (OSError, csv.Error) as e:
-            messagebox.showerror("CSV", f"Couldn't read {path}:\n{e}")
+            if listed_file:
+                entries = [(ip, n) for ip, n in read_dvr_list(listed_file) if not is_rack_name(n)]
+            elif self.dvrList:
+                entries = [(d.ip, getattr(d, "label", None) or d.dvrName) for d in self.dvrList]
+            elif not kipro_clipnames.is_excel(path):
+                # No DVR.txt anywhere: old behavior, connect to the IPs in the CSV.
+                print("\033[93m[INFO]\033[0m No DVR.txt found, loading the DVRs listed in the CSV.")
+                self.demo = False
+                self.dvrList = []
+                run_job(self, "Load Inventory", load_inventory_from_file, path, self.dvrList,
+                        on_error=lambda ip, err: ask_dvr_load_error(self, ip, err), on_done=self._after_load)
+                return
+            else:
+                messagebox.showwarning("Need DVR.txt", "Reading an Excel schedule needs DVR.txt (the IP and name list) "
+                                       "in the app folder, so each DVR label can be matched to its IP.")
+                return
+            names, matched = kipro_clipnames.clip_names_for(path, entries)
+        except Exception as e:
+            messagebox.showerror("Could not read clip names", str(e))
+            return
+        if matched == 0:
+            messagebox.showwarning("No matches", "None of the Ultra DVRs were found in that file, so nothing was changed.\n"
+                                   "(DVRA Racks are handled in the Rack tab.)")
             return
         self.csvNames = names
+        spare = len(names) - matched
+        msg = f"Clip names: {matched} of {len(names)} DVR(s) matched" + (f", {spare} set to SPARE." if spare else ".")
         if self.dvrList:
-            hit = 0
             for d in self.dvrList:
                 n = names.get(d.ip)
                 if n:
                     d.csvClipName = n
-                    hit += 1
             self.refresh_table()
-            print(f"\033[92m[SUCCESS]\033[0m Clip names applied to {hit} of {len(self.dvrList)} DVR(s) from the CSV.")
-        elif find_dvr_list_file():
-            print(f"\033[93m[INFO]\033[0m {len(names)} clip name(s) read. They'll be applied when you click Load DVRs.")
-            self.status_var.set("Clip names read. Click Load DVRs.")
+            print(f"\033[92m[SUCCESS]\033[0m {msg}")
+            self.status_var.set(msg)
         else:
-            # No DVR.txt anywhere: old behavior, connect to the IPs in the CSV.
-            print("\033[93m[INFO]\033[0m No DVR.txt found, loading the DVRs listed in the CSV.")
-            self.demo = False
-            self.dvrList = []
-            run_job(self, "Load Inventory", load_inventory_from_file, path, self.dvrList,
-                    on_error=lambda ip, err: ask_dvr_load_error(self, ip, err), on_done=self._after_load)
+            print(f"\033[93m[INFO]\033[0m {msg} They'll be applied when you click Load DVRs.")
+            self.status_var.set("Clip names read. Click Load DVRs.")
+        messagebox.showinfo("Clip names loaded", msg + "\n\nSPARE = the file had no clip name for that DVR."
+                            "\nSelect DVRs, then Change Recorder Settings > Apply Clip Names from Table to set them on the DVRs.")
 
     def refresh_table_job(self):
         if not self.dvrList:

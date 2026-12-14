@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from tkinter import filedialog, messagebox, ttk
 
 import requests
+import kipro_clipnames
 
 HTTP_TIMEOUT = 5
 FORMAT_TIMEOUT = 180          # max seconds to wait for a format to finish
@@ -632,9 +633,8 @@ class ChangeSettingsDialog(tk.Toplevel):
             ("Go to D2", lambda: self._run("Go to D2", lambda u: act_slot(u, "D2"))),
             ("Next Slot (1 toggle)", lambda: self._run("Next Slot", act_next_slot)))
         section("Clip Names")
-        row(("Apply Names from Clip Name CSV", lambda: self._run(
+        row(("Apply Clip Names from Table", lambda: self._run(
             "Apply Clip Names", lambda u: act_clip_name(u, u.csv_clip_name))),)
-        row(("Load New Clip Name CSV", self._new_csv),)
         section("Take Numbers")
         row(("Reset Take Numbers to 1", lambda: self._run("Reset Take Numbers", lambda u: act_take(u, 1))),)
         ttk.Button(self, text="Close", command=self.destroy).pack(pady=14)
@@ -642,23 +642,6 @@ class ChangeSettingsDialog(tk.Toplevel):
     def _run(self, label, fn):
         self.app.do_action(label, self.units, fn)
         self.destroy()
-
-    def _new_csv(self):
-        path = filedialog.askopenfilename(filetypes=[("CSV Files", "*.csv")], parent=self)
-        if not path:
-            return
-        names = {}
-        with open(path, newline="") as f:
-            rows = csv.reader(f)
-            next(rows, None)
-            for r in rows:
-                if len(r) > 1 and r[0].strip():
-                    names[r[0].strip()] = r[1].strip()
-        todo = [u for u in self.units if u.ip in names]
-        if not todo:
-            messagebox.showinfo("No matches", "None of the selected Racks' IPs are in that CSV.", parent=self)
-            return
-        self._run("Change Clip Names", lambda u: act_clip_name(u, names.get(u.ip)))
 
 
 class StringoutDialog(tk.Toplevel):
@@ -972,7 +955,7 @@ class App(ttk.Frame):
         ttk.Label(side, text="AJA Ki Pro RACK", font=("", 13, "bold")).pack(pady=(0, 2))
         ttk.Label(side, text="DVRA Interface Utility").pack(pady=(0, 12))
         ttk.Button(side, text="Load Racks (DVR.txt)", command=self.load).pack(fill="x", pady=3)
-        ttk.Button(side, text="Load Clip Names (CSV)", command=self.load_clip_names_csv).pack(fill="x", pady=3)
+        ttk.Button(side, text="Load Clip Names (Excel/CSV)", command=self.load_clip_names_csv).pack(fill="x", pady=3)
         ttk.Button(side, text="Refresh / Show Status", command=self.refresh_job).pack(fill="x", pady=3)
         ttk.Separator(side).pack(fill="x", pady=8)
         ttk.Button(side, text="Select All Racks", command=lambda: self.tree.selection_set(self.tree.get_children())).pack(fill="x", pady=3)
@@ -1117,37 +1100,55 @@ class App(ttk.Frame):
         self.run_job("Load Racks", load_units, entries, self.units, self._ask_load_error(), on_done=self._after_load)
 
     def load_clip_names_csv(self):
-        """The CSV now only supplies clip names (DVR_IP,CLIP_NAME)."""
-        path = filedialog.askopenfilename(initialdir=".", title="Select clip name CSV",
-                                          filetypes=(("CSV Files", "*.csv"),))
+        """Clip names from the recording schedule (.xlsx) or an IP,CLIP_NAME CSV."""
+        path = filedialog.askopenfilename(initialdir=".", title="Select recording schedule (.xlsx) or clip name CSV",
+                                          filetypes=kipro_clipnames.FILE_TYPES)
         if not path:
             return
+        listed_file = find_dvr_list_file()
         try:
-            names = read_clip_name_csv(path)
-        except (OSError, csv.Error) as e:
-            messagebox.showerror("CSV", f"Couldn't read {path}:\n{e}")
+            if listed_file:
+                entries = [(ip, n) for ip, n in read_dvr_list(listed_file) if is_rack_name(n)]
+            elif self.units:
+                entries = [(u.ip, u.label or u.name) for u in self.units]
+            elif not kipro_clipnames.is_excel(path):
+                # No DVR.txt anywhere: old behavior, connect to the Rack IPs found in the CSV.
+                raw = kipro_clipnames.parse_ip_clip_csv(path)
+                entries = [(ip, None, n) for ip, n in raw.items() if ip in RACK_IPS]
+                if not entries:
+                    messagebox.showwarning("CSV", "No DVR.txt found and no Rack IPs (192.168.190.67-74) in that CSV.")
+                    return
+                log("No DVR.txt found, loading the Racks listed in the CSV.", "warn")
+                self.units = []
+                self.run_job("Load Racks", load_units, entries, self.units, self._ask_load_error(), on_done=self._after_load)
+                return
+            else:
+                messagebox.showwarning("Need DVR.txt", "Reading an Excel schedule needs DVR.txt (the IP and name list) "
+                                       "in the app folder, so each DVRA label can be matched to its IP.")
+                return
+            names, matched = kipro_clipnames.clip_names_for(path, entries)
+        except Exception as e:
+            messagebox.showerror("Could not read clip names", str(e))
+            return
+        if matched == 0:
+            messagebox.showwarning("No matches", "None of the DVRA Racks were found in that file, so nothing was changed.")
             return
         self.csv_names = names
+        spare = len(names) - matched
+        msg = f"Clip names: {matched} of {len(names)} Rack(s) matched" + (f", {spare} set to SPARE." if spare else ".")
         if self.units:
-            hit = 0
             for u in self.units:
                 n = names.get(u.ip)
                 if n:
                     u.csv_clip_name = n
-                    hit += 1
             self.refresh_table()
-            log(f"Clip names applied to {hit} of {len(self.units)} Rack(s) from the CSV.", "ok")
-        elif find_dvr_list_file():
-            log(f"{len(names)} clip name(s) read. They'll be applied when you click Load Racks.", "warn")
+            log(msg, "ok")
+            self.status.set(msg)
         else:
-            # No DVR.txt anywhere: old behavior, connect to the Rack IPs found in the CSV.
-            entries = [(ip, None, n) for ip, n in names.items() if ip in RACK_IPS]
-            if not entries:
-                messagebox.showwarning("CSV", "No DVR.txt found and no Rack IPs (192.168.190.67-74) in that CSV.")
-                return
-            log("No DVR.txt found, loading the Racks listed in the CSV.", "warn")
-            self.units = []
-            self.run_job("Load Racks", load_units, entries, self.units, self._ask_load_error(), on_done=self._after_load)
+            log(msg + " They'll be applied when you click Load Racks.", "warn")
+            self.status.set("Clip names read. Click Load Racks.")
+        messagebox.showinfo("Clip names loaded", msg + "\n\nSPARE = the file had no clip name for that Rack."
+                            "\nSelect Racks, then Change Recorder Settings > Apply Clip Names from Table to set them on the Racks.")
 
     def refresh_job(self):
         if not self.units:
